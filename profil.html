@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .profil-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .page-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .page-header h1 {
+            color: #4F46E5;
+            font-size: 2em;
+        }
+        .profil-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+        .profile-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            height: fit-content;
+        }
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 5px solid #4F46E5;
+            overflow: hidden;
+        }
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .profile-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 5px;
+        }
+        .profile-role {
+            color: #6B7280;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: #F3F4F6;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .stat-item .label {
+            color: #6B7280;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+        .stat-item .value {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #4F46E5;
+        }
+        .btn-edit-profile {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .btn-edit-profile:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .profile-details {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .detail-section {
+            margin-bottom: 30px;
+        }
+        .detail-section h2 {
+            color: #111827;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #E5E7EB;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .detail-row {
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            padding: 15px 0;
+            border-bottom: 1px solid #F3F4F6;
+        }
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        .detail-label {
+            color: #6B7280;
+            font-weight: 500;
+        }
+        .detail-value {
+            color: #111827;
+            font-weight: 400;
+        }
+        .activity-list {
+            list-style: none;
+        }
+        .activity-item {
+            padding: 15px;
+            background: #F9FAFB;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border-left: 4px solid #4F46E5;
+            transition: all 0.3s ease;
+        }
+        .activity-item:hover {
+            background: #F3F4F6;
+            transform: translateX(5px);
+        }
+        .activity-time {
+            color: #6B7280;
+            font-size: 0.85em;
+            margin-bottom: 5px;
+        }
+        .activity-desc {
+            color: #111827;
+        }
+        .change-password-section {
+            background: #FEF3C7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .change-password-section h3 {
+            color: #92400E;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #374151;
+            font-weight: 500;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #E5E7EB;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+        .btn-change-password {
+            background: #F59E0B;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        .btn-change-password:hover {
+            background: #D97706;
+        }
+        @media (max-width: 1024px) {
+            .profil-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="profil-container">
+        <div class="page-header">
+            <h1><i class="fas fa-user-circle"></i> Profil Pengguna</h1>
+        </div>
+
+        <div class="profil-grid">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    <img src="https://ui-avatars.com/api/?name=Admin+SPP&background=4F46E5&color=fff&size=150" alt="Admin">
+                </div>
+                <div class="profile-name">Admin SPP</div>
+                <div class="profile-role">
+                    <i class="fas fa-shield-alt"></i> Administrator
+                </div>
+                
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <div class="label">Transaksi Hari Ini</div>
+                        <div class="value">23</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="label">Total Transaksi</div>
+                        <div class="value">1,456</div>
+                    </div>
+                </div>
+
+                <button class="btn-edit-profile" onclick="alert('Edit profil')">
+                    <i class="fas fa-edit"></i>
+                    Edit Profil
+                </button>
+            </div>
+
+            <div class="profile-details">
+                <div class="detail-section">
+                    <h2><i class="fas fa-info-circle"></i> Informasi Pribadi</h2>
+                    <div class="detail-row">
+                        <div class="detail-label">Nama Lengkap</div>
+                        <div class="detail-value">Admin SPP</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">admin@spp-system.sch.id</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">No. Telepon</div>
+                        <div class="detail-value">+62 812-3456-7890</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Alamat</div>
+                        <div class="detail-value">Jl. Pendidikan No. 123, Depok, Jawa Barat</div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Role</div>
+                        <div class="detail-value"><span style="background: #4F46E5; color: white; padding: 5px 15px; border-radius: 20px; font-size: 0.9em;">Administrator</span></div>
+                    </div>
+                    <div class="detail-row">
+                        <div class="detail-label">Bergabung Sejak</div>
+                        <div class="detail-value">15 Januari 2023</div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h2><i class="fas fa-chart-line"></i> Aktivitas Terakhir</h2>
+                    <ul class="activity-list">
+                        <li class="activity-item">
+                            <div class="activity-time">
+                                <i class="far fa-clock"></i> 26 Oktober 2025, 14:30 WIB
+                            </div>
+                            <div class="activity-desc">
+                                <i class="fas fa-check-circle" style="color: #10B981;"></i>
+                                Memproses pembayaran SPP Ahmad Fauzi - XII RPL
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-time">
+                                <i class="far fa-clock"></i> 26 Oktober 2025, 13:15 WIB
+                            </div>
+                            <div class="activity-desc">
+                                <i class="fas fa-check-circle" style="color: #10B981;"></i>
+                                Memproses pembayaran SPP Siti Nurhaliza - XI TKJ
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-time">
+                                <i class="far fa-clock"></i> 26 Oktober 2025, 10:00 WIB
+                            </div>
+                            <div class="activity-desc">
+                                <i class="fas fa-user-plus" style="color: #3B82F6;"></i>
+                                Menambahkan data siswa baru: Rina Maharani
+                            </div>
+                        </li>
+                        <li class="activity-item">
+                            <div class="activity-time">
+                                <i class="far fa-clock"></i> 25 Oktober 2025, 16:45 WIB
+                            </div>
+                            <div class="activity-desc">
+                                <i class="fas fa-file-download" style="color: #F59E0B;"></i>
+                                Mengunduh laporan pembayaran bulan Oktober
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="change-password-section">
+                    <h3><i class="fas fa-key"></i> Ubah Password</h3>
+                    <form>
+                        <div class="form-group">
+                            <label>Password Lama</label>
+                            <input type="password" placeholder="Masukkan password lama">
+                        </div>
+                        <div class="form-group">
+                            <label>Password Baru</label>
+                            <input type="password" placeholder="Masukkan password baru">
+                        </div>
+                        <div class="form-group">
+                            <label>Konfirmasi Password Baru</label>
+                            <input type="password" placeholder="Konfirmasi password baru">
+                        </div>
+                        <button type="submit" class="btn-change-password">
+                            <i class="fas fa-save"></i> Simpan Password
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

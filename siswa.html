@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Siswa</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        .siswa-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .page-header {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .page-header h1 {
+            color: #4F46E5;
+            font-size: 2em;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .filter-section {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .filter-grid input, .filter-grid select {
+            padding: 12px;
+            border: 2px solid #E5E7EB;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border 0.3s ease;
+        }
+        .filter-grid input:focus, .filter-grid select:focus {
+            outline: none;
+            border-color: #4F46E5;
+        }
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+        th {
+            font-weight: 600;
+        }
+        tbody tr {
+            border-bottom: 1px solid #E5E7EB;
+            transition: background 0.3s ease;
+        }
+        tbody tr:hover {
+            background: #F3F4F6;
+        }
+        .badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+        .badge.lunas {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        .badge.belum {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-action {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .btn-edit {
+            background: #3B82F6;
+        }
+        .btn-edit:hover {
+            background: #2563EB;
+        }
+        .btn-delete {
+            background: #EF4444;
+        }
+        .btn-delete:hover {
+            background: #DC2626;
+        }
+        .btn-view {
+            background: #10B981;
+        }
+        .btn-view:hover {
+            background: #059669;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="siswa-container">
+        <div class="page-header">
+            <h1><i class="fas fa-users"></i> Data Siswa</h1>
+            <button class="btn-primary" onclick="alert('Form tambah siswa')">
+                <i class="fas fa-plus"></i>
+                Tambah Siswa Baru
+            </button>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-grid">
+                <input type="text" placeholder="🔍 Cari nama siswa...">
+                <select>
+                    <option value="">Semua Kelas</option>
+                    <option value="10">Kelas 10</option>
+                    <option value="11">Kelas 11</option>
+                    <option value="12">Kelas 12</option>
+                </select>
+                <select>
+                    <option value="">Semua Status</option>
+                    <option value="lunas">Lunas</option>
+                    <option value="belum">Belum Lunas</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>NIS</th>
+                        <th>Nama Siswa</th>
+                        <th>Kelas</th>
+                        <th>Jurusan</th>
+                        <th>No. Telp</th>
+                        <th>Status Pembayaran</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2021001</td>
+                        <td>Ahmad Fauzi</td>
+                        <td>XII</td>
+                        <td>RPL</td>
+                        <td>081234567890</td>
+                        <td><span class="badge lunas">Lunas</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2021002</td>
+                        <td>Siti Nurhaliza</td>
+                        <td>XI</td>
+                        <td>TKJ</td>
+                        <td>082345678901</td>
+                        <td><span class="badge lunas">Lunas</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2021003</td>
+                        <td>Budi Santoso</td>
+                        <td>X</td>
+                        <td>MM</td>
+                        <td>083456789012</td>
+                        <td><span class="badge belum">Belum Lunas</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2021004</td>
+                        <td>Dewi Lestari</td>
+                        <td>XII</td>
+                        <td>RPL</td>
+                        <td>084567890123</td>
+                        <td><span class="badge lunas">Lunas</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2021005</td>
+                        <td>Eko Prasetyo</td>
+                        <td>XI</td>
+                        <td>TKJ</td>
+                        <td>085678901234</td>
+                        <td><span class="badge belum">Belum Lunas</span></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-action btn-view"><i class="fas fa-eye"></i></button>
+                                <button class="btn-action btn-edit"><i class="fas fa-edit"></i></button>
+                                <button class="btn-action btn-delete"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+    let siswaData = JSON.parse(localStorage.getItem("siswaData")) || [
+        { nis: "2021001", nama: "Ahmad Fauzi", kelas: "XII", jurusan: "RPL", telp: "081234567890", status: "lunas" },
+        { nis: "2021002", nama: "Siti Nurhaliza", kelas: "XI", jurusan: "TKJ", telp: "082345678901", status: "lunas" },
+        { nis: "2021003", nama: "Budi Santoso", kelas: "X", jurusan: "MM", telp: "083456789012", status: "belum" },
+        { nis: "2021004", nama: "Dewi Lestari", kelas: "XII", jurusan: "RPL", telp: "084567890123", status: "lunas" },
+        { nis: "2021005", nama: "Eko Prasetyo", kelas: "XI", jurusan: "TKJ", telp: "085678901234", status: "belum" }
+    ];
+
+    const tbody = document.querySelector("tbody");
+    const inputCari = document.querySelector(".filter-grid input");
+    const filterKelas = document.querySelectorAll(".filter-grid select")[0];
+    const filterStatus = document.querySelectorAll(".filter-grid select")[1];
+
+    function renderTable() {
+        tbody.innerHTML = "";
+        siswaData.forEach((s, i) => {
+            tbody.innerHTML += `
+            <tr>
+                <td>${s.nis}</td>
+                <td>${s.nama}</td>
+                <td>${s.kelas}</td>
+                <td>${s.jurusan}</td>
+                <td>${s.telp}</td>
+                <td><span class="badge ${s.status === "lunas" ? "lunas" : "belum"}">${s.status === "lunas" ? "Lunas" : "Belum Lunas"}</span></td>
+                <td>
+                    <div class="action-buttons">
+                        <button class="btn-action btn-view" onclick="alert('Detail: ${s.nama} (${s.nis})')"><i class="fas fa-eye"></i></button>
+                        <button class="btn-action btn-edit" onclick="editData(${i})"><i class="fas fa-edit"></i></button>
+                        <button class="btn-action btn-delete" onclick="hapusData(${i})"><i class="fas fa-trash"></i></button>
+                    </div>
+                </td>
+            </tr>`;
+        });
+        localStorage.setItem("siswaData", JSON.stringify(siswaData));
+    }
+    renderTable();
+
+    function hapusData(index) {
+        if(confirm("Yakin ingin menghapus siswa ini?")) {
+            siswaData.splice(index, 1);
+            renderTable();
+        }
+    }
+
+    function editData(index) {
+        let s = siswaData[index];
+        let namaBaru = prompt("Edit Nama:", s.nama);
+        if(namaBaru) { s.nama = namaBaru; }
+        let telpBaru = prompt("Edit No. Telp:", s.telp);
+        if(telpBaru) { s.telp = telpBaru; }
+        renderTable();
+    }
+
+    document.querySelector(".btn-primary").onclick = function() {
+        let nis = prompt("Masukkan NIS:");
+        let nama = prompt("Masukkan Nama:");
+        let kelas = prompt("Masukkan Kelas (X/XI/XII):");
+        let jurusan = prompt("Masukkan Jurusan:");
+        let telp = prompt("Masukkan No Telp:");
+        let status = prompt("Status Pembayaran (lunas/belum):");
+
+        if(nis && nama) {
+            siswaData.push({ nis, nama, kelas, jurusan, telp, status });
+            renderTable();
+        }
+    };
+
+    inputCari.onkeyup = function() {
+        let keyword = this.value.toLowerCase();
+        document.querySelectorAll("tbody tr").forEach(r => {
+            r.style.display = r.children[1].innerText.toLowerCase().includes(keyword) ? "" : "none";
+        });
+    };
+
+    filterKelas.onchange = function() {
+        document.querySelectorAll("tbody tr").forEach(r => {
+            r.style.display = this.value === "" || r.children[2].innerText === this.value.replace("Kelas ","") ? "" : "none";
+        });
+    };
+
+    filterStatus.onchange = function() {
+        document.querySelectorAll("tbody tr").forEach(r => {
+            let status = r.children[5].innerText.toLowerCase();
+            r.style.display = this.value === "" || status.includes(this.value) ? "" : "none";
+        });
+    };
+</script>
+</body>
+</html>
